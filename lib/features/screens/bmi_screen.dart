@@ -36,9 +36,7 @@ class _BmiScreenState extends State<BmiScreen> {
     return const('Third degree obesity', Color(0xFFB71C1C));
   }
 
-  double _calculateBmi() {
-    return _weight / pow(_height / 100, 2);
-  }
+  double _calculateBmi() => _weight / pow(_height / 100, 2);
 
   void _navigateToResultScreen(BuildContext context) {
     final double bmi = _calculateBmi();
@@ -94,30 +92,29 @@ class _BmiScreenState extends State<BmiScreen> {
       );
 
   // Main section widgets
-  Widget _buildGenderSelection() {
-    return Expanded(
-      child: Padding(
-        padding: _paddingForAll,
-        child: Row(
-          children: [
-            _buildGenderCard(
-              isSelected: _isMale,
-              imagePath: 'assets/images/male.png',
-              label: 'MALE',
-              onTap: () => setState(() => _isMale = true),
-            ),
-            _buildSpacing(isHorizontal: true),
-            _buildGenderCard(
-              isSelected: !_isMale,
-              imagePath: 'assets/images/female.png',
-              label: 'FEMALE',
-              onTap: () => setState(() => _isMale = false),
-            ),
-          ],
+  Widget _buildGenderSelection() =>
+      Expanded(
+        child: Padding(
+          padding: _paddingForAll,
+          child: Row(
+            children: [
+              _buildGenderCard(
+                isSelected: _isMale,
+                imagePath: 'assets/images/male.png',
+                label: 'MALE',
+                onTap: () => setState(() => _isMale = true),
+              ),
+              _buildSpacing(isHorizontal: true),
+              _buildGenderCard(
+                isSelected: !_isMale,
+                imagePath: 'assets/images/female.png',
+                label: 'FEMALE',
+                onTap: () => setState(() => _isMale = false),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _buildGenderCard({
     required bool isSelected,
@@ -158,10 +155,76 @@ class _BmiScreenState extends State<BmiScreen> {
         ),
       );
 
-  Widget _buildHeightSelection() {
-    return Expanded(
-      child: Padding(
-        padding: _paddingSymmetric,
+  Widget _buildHeightSelection() =>
+      Expanded(
+        child: Padding(
+          padding: _paddingSymmetric,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(
+                  BmiScreenConstants.containerBorderRadius),
+              color: BmiScreenConstants.lightGrey,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildTitleText('HEIGHT'),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    _buildValueText('${_height.round()}'),
+                    _buildSpacing(isHorizontal: true),
+                    _buildUnitText('CM'),
+                  ],
+                ),
+                Padding(
+                  padding: _paddingSymmetric,
+                  child: Slider(
+                    value: _height,
+                    min: BmiScreenConstants.minHeight,
+                    max: BmiScreenConstants.maxHeight,
+                    onChanged: (value) => setState(() => _height = value),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  Widget _buildCounterSection() =>
+      Expanded(
+        child: Padding(
+          padding: _paddingForAll,
+          child: Row(
+            children: [
+              _buildCounterCard(
+                title: 'WEIGHT',
+                value: _weight,
+                onDecrement: () => setState(() => _weight--),
+                onIncrement: () => setState(() => _weight++),
+              ),
+              _buildSpacing(isHorizontal: true),
+              _buildCounterCard(
+                title: 'AGE',
+                value: _age,
+                onDecrement: () => setState(() => _age--),
+                onIncrement: () => setState(() => _age++),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _buildCounterCard({
+    required String title,
+    required int value,
+    required VoidCallback onDecrement,
+    required VoidCallback onIncrement,
+  }) =>
+      Expanded(
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(
@@ -171,97 +234,28 @@ class _BmiScreenState extends State<BmiScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildTitleText('HEIGHT'),
+              _buildTitleText(title),
+              _buildValueText('$value'),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
                 children: [
-                  _buildValueText('${_height.round()}'),
+                  _buildCounterButton(
+                    icon: Icons.remove,
+                    onPressed: onDecrement,
+                    heroTag: '$title-decrement',
+                  ),
                   _buildSpacing(isHorizontal: true),
-                  _buildUnitText('CM'),
+                  _buildCounterButton(
+                    icon: Icons.add,
+                    onPressed: onIncrement,
+                    heroTag: '$title-increment',
+                  ),
                 ],
-              ),
-              Padding(
-                padding: _paddingSymmetric,
-                child: Slider(
-                  value: _height,
-                  min: BmiScreenConstants.minHeight,
-                  max: BmiScreenConstants.maxHeight,
-                  onChanged: (value) => setState(() => _height = value),
-                ),
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildCounterSection() {
-    return Expanded(
-      child: Padding(
-        padding: _paddingForAll,
-        child: Row(
-          children: [
-            _buildCounterCard(
-              title: 'WEIGHT',
-              value: _weight,
-              onDecrement: () => setState(() => _weight--),
-              onIncrement: () => setState(() => _weight++),
-            ),
-            _buildSpacing(isHorizontal: true),
-            _buildCounterCard(
-              title: 'AGE',
-              value: _age,
-              onDecrement: () => setState(() => _age--),
-              onIncrement: () => setState(() => _age++),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCounterCard({
-    required String title,
-    required int value,
-    required VoidCallback onDecrement,
-    required VoidCallback onIncrement,
-  }) {
-    return Expanded(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(
-              BmiScreenConstants.containerBorderRadius),
-          color: BmiScreenConstants.lightGrey,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildTitleText(title),
-            _buildValueText('$value'),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _buildCounterButton(
-                  icon: Icons.remove,
-                  onPressed: onDecrement,
-                  heroTag: '$title-decrement',
-                ),
-                _buildSpacing(isHorizontal: true),
-                _buildCounterButton(
-                  icon: Icons.add,
-                  onPressed: onIncrement,
-                  heroTag: '$title-increment',
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+      );
 
   Widget _buildCounterButton({
     required IconData icon,
@@ -292,19 +286,18 @@ class _BmiScreenState extends State<BmiScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: BmiTexts.title,
-      ),
-      body: Column(
-        children: [
-          _buildGenderSelection(),
-          _buildHeightSelection(),
-          _buildCounterSection(),
-          _buildCalculateButton(),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      Scaffold(
+        appBar: AppBar(
+          title: BmiTexts.title,
+        ),
+        body: Column(
+          children: [
+            _buildGenderSelection(),
+            _buildHeightSelection(),
+            _buildCounterSection(),
+            _buildCalculateButton(),
+          ],
+        ),
+      );
 }

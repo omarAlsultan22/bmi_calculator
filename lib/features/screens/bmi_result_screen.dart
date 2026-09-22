@@ -35,16 +35,15 @@ class ResultScreen extends StatelessWidget {
         ),
       );
 
-  Text _buildBodyConditionText() {
-    return Text(
-      'BC: $bodyCondition',
-      style: TextStyle(
-        fontWeight: BmiResultConstants.itemFontWeight,
-        fontSize: BmiResultConstants.bodyConditionFontSize,
-        color: color,
-      ),
-    );
-  }
+  Text _buildBodyConditionText() =>
+      Text(
+        'BC: $bodyCondition',
+        style: TextStyle(
+          fontWeight: BmiResultConstants.itemFontWeight,
+          fontSize: BmiResultConstants.bodyConditionFontSize,
+          color: color,
+        ),
+      );
 
   Widget _buildBackButton(BuildContext context) =>
       IconButton(
@@ -58,31 +57,29 @@ class ResultScreen extends StatelessWidget {
         title: BmiTexts.title,
       );
 
-  List<Widget> _buildContentItems() {
-    return [
-      _buildItemText('Gender: ${isMale ? 'Male' : 'Female'}'),
-      _sizedBox,
-      _buildItemText('Age: $age'),
-      _sizedBox,
-      _buildItemText('Result: $result'),
-      _sizedBox,
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [_buildBodyConditionText()],
-      ),
-    ];
-  }
+  List<Widget> _buildContentItems() =>
+      [
+        _buildItemText('Gender: ${isMale ? 'Male' : 'Female'}'),
+        _sizedBox,
+        _buildItemText('Age: $age'),
+        _sizedBox,
+        _buildItemText('Result: $result'),
+        _sizedBox,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [_buildBodyConditionText()],
+        ),
+      ];
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(context),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: _buildContentItems(),
+  Widget build(BuildContext context) =>
+      Scaffold(
+        appBar: _buildAppBar(context),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: _buildContentItems(),
+          ),
         ),
-      ),
-    );
-  }
+      );
 }
