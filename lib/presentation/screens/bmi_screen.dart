@@ -1,4 +1,4 @@
-import 'package:bmi_calculator/features/constants/bmi_texts.dart';
+import 'package:bmi_calculator/presentation/constants/bmi_texts.dart';
 import 'package:bmi_calculator/constants/app_colors.dart';
 import '../constants/bmi_screen_constants.dart';
 import 'package:flutter/material.dart';

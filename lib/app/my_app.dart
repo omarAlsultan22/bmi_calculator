@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../features/screens/bmi_screen.dart';
+import '../presentation/screens/bmi_screen.dart';
 
 
 class MyApp extends StatelessWidget {

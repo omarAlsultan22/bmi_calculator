@@ -1,7 +1,7 @@
-import 'package:bmi_calculator/features/constants/bmi_result_constants.dart';
-import 'package:bmi_calculator/features/constants/bmi_texts.dart';
+import 'package:bmi_calculator/presentation/constants/bmi_result_constants.dart';
 import 'package:bmi_calculator/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../constants/bmi_texts.dart';
 
 
 class ResultScreen extends StatelessWidget {
