@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:bmi_calculator/constants/app_sizes.dart';
-import 'package:flutter/material.dart';
 
 
 abstract class BmiResultConstants {

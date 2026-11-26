@@ -1,6 +1,6 @@
 import 'package:bmi_calculator/presentation/constants/bmi_result_constants.dart';
 import 'package:bmi_calculator/constants/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../constants/bmi_texts.dart';
 
 
